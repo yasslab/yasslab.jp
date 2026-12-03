@@ -189,7 +189,35 @@ description: 本ページでは Doorkeeper 有償アカウント提供の取り�
 
 本スポンサーシップへのお申し込みを希望される場合は、下記フォームより申請してください。何かご不明な点などありましたら {{ site.company.email }} までご連絡ください。
 
-<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeW02y23Gkp9r_xAm3D8WEuaWfvoatlo27nMLFMQbvMFwLz5A/viewform?embedded=true" width="100%" height="1800" frameborder="0" marginheight="0" marginwidth="0" scrolling="no" frameborder="no">読み込んでいます…</iframe>
+<script>
+  // 送信すると iframe の中が読み直され、load が 2 回目に来る。送信後の画面は短く iframe の上の方にしか出ないので、
+  // 2 回目からは iframe の先頭へ戻す（戻さないと、送信ボタンの位置に空白だけが見える）。
+  // 「フォームをクリア」も読み直すが、中は別のドメインで見分けられない。高さは変えず、先頭へ戻すだけにする。
+  // iframe の load は伝わらないので document の capture で受ける。1 回目の load も数えるため、iframe より前で登録する
+  (function() {
+    var loads = new WeakMap();
+    document.addEventListener('load', function(event) {
+      var frame = event.target;
+      if (!frame.matches || !frame.matches('iframe[data-return-on-reload]')) { return; }
+
+      var count = (loads.get(frame) || 0) + 1;
+      loads.set(frame, count);
+      if (count >= 2) { frame.scrollIntoView(); }
+    }, true);
+  })();
+</script>
+
+<iframe id="google-form" src="https://docs.google.com/forms/d/e/1FAIpQLSeW02y23Gkp9r_xAm3D8WEuaWfvoatlo27nMLFMQbvMFwLz5A/viewform?embedded=true" width="100%" height="1850" data-return-on-reload frameborder="0" marginheight="0" marginwidth="0">読み込んでいます…</iframe>
+
+<style>
+  /* フォームの高さに 250px の余裕を足した値（必須の 7 問が空のまま送信を押すと、各問の下にエラー文が出て伸びる）。
+     フォームの高さは iframe の幅ごとに Google フォームの URL を直接開いて測った（2026年12月: 931px と 690px で 1612px、510px で 1727px、290px で 2189px）。
+     設問を変えたら測り直す。低すぎても送信ボタンへ届くよう scrolling="no" は付けない。
+     送信後に先頭へ戻した時、固定のヘッダーに隠れないよう scroll-margin-top を付ける（見出しと同じ値） */
+  #google-form { height: 1850px; scroll-margin-top: 100px; }
+  @media (max-width: 767.98px) { #google-form { height: 2000px; } }
+  @media (max-width: 575.98px) { #google-form { height: 2450px; } }
+</style>
 
 <br>
 
