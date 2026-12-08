@@ -41,7 +41,7 @@ GEM
       fiber-annotation
       fiber-local (~> 1.1)
       json
-    crass (1.0.8)
+    crass (1.0.9)
     csv (3.3.7)
     date (3.6.0)
     diff-lcs (1.6.2)
@@ -311,8 +311,8 @@ GEM
     rubyntlm (0.6.8)
       base64
     safe_yaml (1.0.5)
-    sanitize (7.0.2)
-      crass (~> 1.0.8)
+    sanitize (7.0.3)
+      crass (~> 1.0.9)
       nokogiri (>= 1.19.7)
     sass-embedded (1.108.2)
       google-protobuf (~> 4.31)
