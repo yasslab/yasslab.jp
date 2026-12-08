@@ -12,6 +12,5 @@
 {% include news-list.html limit=10 show_search=true %}
 
 <div class="text-center mt-5 pt-3">
-  <a href="{% if page.lang == 'en' %}/en/news/{% else %}/ja/news/{% endif %}" class="btn btn-primary">{% if page.lang == 'en' %}&raquo; Read past news{% else %}&raquo; 過去の記事を読む{% endif %}</a>{% if include.tweets_button %}
-  <a href="https://x.com/YassLab" class="btn btn-primary mt-2 mt-sm-0 ml-sm-2">&raquo; 最近のツイートを見る</a>{% endif %}
+  <a href="{% if page.lang == 'en' %}/en/news/{% else %}/ja/news/{% endif %}" class="btn btn-primary">{% if page.lang == 'en' %}&raquo; Read past news{% else %}&raquo; 過去の記事を読む{% endif %}</a>
 </div>
