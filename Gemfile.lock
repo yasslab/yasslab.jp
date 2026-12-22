@@ -287,7 +287,7 @@ GEM
       ffi (~> 1.0)
     redcarpet (3.6.1)
     retryable (3.0.5)
-    rexml (3.4.4)
+    rexml (3.5.1)
     rouge (4.7.0)
     rspec (3.13.2)
       rspec-core (~> 3.13.0)
@@ -302,7 +302,7 @@ GEM
       diff-lcs (>= 1.2.0, < 2.0)
       rspec-support (~> 3.13.0)
     rspec-support (3.13.6)
-    rss (0.3.3)
+    rss (0.3.4)
       rexml
     ruby-openai (8.3.0)
       event_stream_parser (>= 0.3.0, < 2.0.0)
