@@ -43,7 +43,7 @@ GEM
       json
     crass (1.0.10)
     csv (3.3.7)
-    date (3.6.0)
+    date (3.7.1)
     diff-lcs (1.6.2)
     domain_name (0.7.20261031)
     drb (2.2.3)
@@ -212,7 +212,7 @@ GEM
     net-http-digest_auth (1.4.1)
     net-http-persistent (4.0.8)
       connection_pool (>= 2.2.4, < 4)
-    net-imap (0.6.8)
+    net-imap (0.6.9)
       date
       net-protocol
     net-pop (0.1.2)
