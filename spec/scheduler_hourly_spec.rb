@@ -33,6 +33,12 @@ RSpec.describe 'Scheduler for Hourly Tasks' do
     expect(step.('Notify failure to Slack')['if']).to eq('failure()')
   end
 
+  # Twilio との通信に耐量子の鍵交換（X25519MLKEM768）を使うには OpenSSL 3.5 以上が要る。24.04 のランナーは 3.0
+  it 'runs on an image whose OpenSSL supports post-quantum key exchange' do
+    version = workflow.dig('jobs', 'build', 'runs-on')[/\Aubuntu-(\d+\.\d+)\z/, 1]
+    expect(Gem::Version.new(version)).to be >= Gem::Version.new('26.04')
+  end
+
   # 手元で確かめるための dry run を本番で効かせない（投稿が止まる・過去の記事を投稿し直す）
   it 'never runs the RSS step as a dry run' do
     workflow_text = File.read(File.expand_path('../.github/workflows/scheduler_hourly.yml', __dir__))
