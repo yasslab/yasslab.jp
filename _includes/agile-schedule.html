@@ -1,67 +1,24 @@
 {% assign schedule = site.data.schedule | first %}
 {% if schedule.is_auto_update == true %}
-  {% assign initial_month = "now" | date: "%m" | to_i }} %}
+  {% assign initial_month = "now" | date: "%m" | plus: 0 %}
 {% else %}
   {% assign initial_month = schedule.initial_month %}
 {% endif %}
 
 <table class="month-sche">
   <tr>
-    <th>{{ initial_month | plus: 0 
-      | replace: 13, 1 | replace: 14, 2
-      | replace: 15, 3 | replace: 16, 4
-      | replace: 17, 5 | replace: 18, 6 }}月</th>
-    <th>{{ initial_month | plus: 1
-      | replace: 13, 1 | replace: 14, 2
-      | replace: 15, 3 | replace: 16, 4
-      | replace: 17, 5 | replace: 18, 6 }}月</th>
-    <th>{{ initial_month | plus: 2
-      | replace: 13, 1 | replace: 14, 2
-      | replace: 15, 3 | replace: 16, 4
-      | replace: 17, 5 | replace: 18, 6 }}月</th>
-    <th>{{ initial_month | plus: 3
-      | replace: 13, 1 | replace: 14, 2
-      | replace: 15, 3 | replace: 16, 4
-      | replace: 17, 5 | replace: 18, 6 }}月</th>
-    <th>{{ initial_month | plus: 4
-      | replace: 13, 1 | replace: 14, 2
-      | replace: 15, 3 | replace: 16, 4
-      | replace: 17, 5 | replace: 18, 6 }}月</th>
-    <th>{{ initial_month | plus: 5
-      | replace: 13, 1 | replace: 14, 2
-      | replace: 15, 3 | replace: 16, 4
-      | replace: 17, 5 | replace: 18, 6 }}月</th>
+    {% for i in (0..9) %}
+    <th>{{ initial_month | plus: i | minus: 1 | modulo: 12 | plus: 1 }}月</th>
+    {% endfor %}
   </tr>
   <tr>
-    <td><img src="/img/agile-{{ schedule.plus_0  }}.png"
-	     alt="{{ schedule.plus_0
+    {% for i in (0..9) %}
+    {% assign key = "plus_" | append: i %}
+    <td><img src="/img/agile-{{ schedule[key] }}.png"
+	     alt="{{ schedule[key]
 		  | replace: 'reserved',  'ありがとうございました'
 		  | replace: 'adjusting', 'お問い合わせください'
 		  | replace: 'available', 'ご相談お待ちしております' }}" loading="lazy" /><br></td>
-    <td><img src="/img/agile-{{ schedule.plus_1 }}.png"
-	     alt="{{ schedule.plus_1
-		  | replace: 'reserved',  'ありがとうございました'
-		  | replace: 'adjusting', 'お問い合わせください'
-		  | replace: 'available', 'ご相談お待ちしております' }}" loading="lazy" /><br></td>
-    <td><img src="/img/agile-{{ schedule.plus_2  }}.png"
-	     alt="{{ schedule.plus_2
-		  | replace: 'reserved',  'ありがとうございました'
-		  | replace: 'adjusting', 'お問い合わせください'
-		  | replace: 'available', 'ご相談お待ちしております' }}" loading="lazy" /><br></td>
-    <td><img src="/img/agile-{{ schedule.plus_3 }}.png"
-	     alt="{{ schedule.plus_3
-		  | replace: 'reserved',  'ありがとうございました'
-		  | replace: 'adjusting', 'お問い合わせください'
-		  | replace: 'available', 'ご相談お待ちしております' }}" loading="lazy" /><br></td>
-    <td><img src="/img/agile-{{ schedule.plus_4  }}.png"
-	     alt="{{ schedule.plus_4
-		  | replace: 'reserved',  'ありがとうございました'
-		  | replace: 'adjusting', 'お問い合わせください'
-		  | replace: 'available', 'ご相談お待ちしております' }}" loading="lazy" /><br></td>
-    <td><img src="/img/agile-{{ schedule.plus_5  }}.png"
-	     alt="{{ schedule.plus_5
-		  | replace: 'reserved',  'ありがとうございました'
-		  | replace: 'adjusting', 'お問い合わせください'
-		  | replace: 'available', 'ご相談お待ちしております' }}" loading="lazy" /><br></td>
+    {% endfor %}
   </tr>
 </table>
