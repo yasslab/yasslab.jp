@@ -987,14 +987,14 @@ table.month-sche{
     width:10%;
     font-size:1.3rem;
     @include breakpoints.media-breakpoint-down(sm) {
-      padding:5px 0;
+      padding:7px 0;
       font-size:0.8rem;
     }
   }
   td{
     padding:10px 15px;
     @include breakpoints.media-breakpoint-down(sm) {
-      padding:10px 3px;
+      padding:14px 3px;
       }
     img{
       max-width:100%;
