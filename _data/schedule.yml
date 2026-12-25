@@ -15,8 +15,3 @@
   plus_8: adjusting
   plus_9: available
   updated_at: 2026/12/24
-  is_auto_update: false
-  #is_auto_update: true
-  # initial_month の値を、ビルド時点の月に自動的に上書きする。
-  # plus_n がしばらく固定されている場合に true (自動更新) にし、
-  # plus_n が毎月変動する可能性がある場合は false にして手動で更新する。
