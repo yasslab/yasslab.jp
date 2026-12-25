@@ -1,9 +1,5 @@
 {% assign schedule = site.data.schedule | first %}
-{% if schedule.is_auto_update == true %}
-  {% assign initial_month = "now" | date: "%m" | plus: 0 %}
-{% else %}
-  {% assign initial_month = schedule.initial_month %}
-{% endif %}
+{% assign initial_month = schedule.initial_month %}
 
 <table class="month-sche">
   <tr>
